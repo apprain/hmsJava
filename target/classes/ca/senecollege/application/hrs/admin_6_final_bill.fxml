@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            prefWidth="900" prefHeight="600"
+            fx:controller="ca.senecollege.application.hrs.FinalBillController"
+            style="-fx-background-color: white; -fx-padding: 20;">
+
+    <!-- Header -->
+    <top>
+        <Label text="Final Billing  Checkout"
+               style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #333;"
+               BorderPane.alignment="CENTER"/>
+    </top>
+
+    <!-- Main -->
+    <center>
+        <VBox spacing="15" alignment="TOP_CENTER" style="-fx-padding: 20;">
+
+            <!-- Billing Summary -->
+            <TitledPane text="Billing Summary" expanded="true" prefWidth="800">
+                <GridPane hgap="20" vgap="10" style="-fx-padding: 15;">
+                    <columnConstraints>
+                        <ColumnConstraints halignment="RIGHT" prefWidth="200"/>
+                        <ColumnConstraints halignment="LEFT" prefWidth="250"/>
+                    </columnConstraints>
+
+                    <Label text="Room Charges:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <Label fx:id="lblRoomCharges" text="900.00" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                    <Label text="Add-ons:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <Label fx:id="lblAddons" text="100.00" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                    <Label text="Tax (13%):" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <Label fx:id="lblTax" text="130.00" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                    <Label text="Total Bill:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                    <Label fx:id="lblTotal" text="1130.00" style="-fx-font-weight: bold; -fx-text-fill: green;"
+                           GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                    <Label text="Paid Amount:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                    <Label fx:id="lblPaid" text="1130.00" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                    <Label text="Outstanding Balance:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                    <Label fx:id="lblBalance" text="0.00" style="-fx-font-weight: bold; -fx-text-fill: red;"
+                           GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+                </GridPane>
+            </TitledPane>
+
+            <!-- Actions -->
+            <HBox spacing="20" alignment="CENTER" style="-fx-padding: 20;">
+                <Button text="Generate Final Bill (PDF)"
+                        fx:id="btnGenerateBill"
+                        style="-fx-background-color: #0078D7; -fx-text-fill: white;"/>
+                <Button text="Checkout &amp; Mark Rooms Available"
+                        fx:id="btnCheckout"
+                        disable="true"
+                        style="-fx-background-color: #28a745; -fx-text-fill: white; -fx-font-weight: bold;"/>
+            </HBox>
+
+            <Label fx:id="lblStatus" text="" style="-fx-text-fill: #333; -fx-font-size: 14px;"/>
+        </VBox>
+    </center>
+</BorderPane>

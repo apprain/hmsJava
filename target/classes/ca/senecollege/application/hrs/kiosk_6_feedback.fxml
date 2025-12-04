@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/24.0.1"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ca.senecollege.application.hrs.KioskFeedbackController"
+            prefWidth="900" prefHeight="600"
+            style="-fx-background-color: white; -fx-padding: 20;">
+
+    <!-- Header -->
+    <top>
+        <Label text="We Value Your Feedback"
+               style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #333;"
+               BorderPane.alignment="CENTER"/>
+    </top>
+
+    <!-- Main -->
+    <center>
+        <VBox spacing="20" alignment="TOP_CENTER" style="-fx-padding: 20;">
+            <!-- Search by phone -->
+            <TitledPane text="Find Your Stay" expanded="true" prefWidth="800">
+                <GridPane hgap="15" vgap="10" style="-fx-padding: 15;">
+                    <columnConstraints>
+                        <ColumnConstraints halignment="RIGHT" prefWidth="200"/>
+                        <ColumnConstraints halignment="LEFT" prefWidth="300"/>
+                    </columnConstraints>
+
+                    <Label text="Phone Number:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtPhone" promptText="e.g. 416-555-1000"
+                               GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                    <Button fx:id="btnFind"
+                            text="Find Reservation"
+                            style="-fx-background-color: #0078D7; -fx-text-fill: white;"
+                            GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+
+                    <Label text="Guest Name:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <Label fx:id="lblGuestName"
+                           text="-"
+                           style="-fx-font-weight: bold;"
+                           GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                </GridPane>
+            </TitledPane>
+
+            <!-- Rating & comments -->
+            <TitledPane text="Rate Your Experience" expanded="true" prefWidth="800">
+                <VBox spacing="15" style="-fx-padding: 15;">
+                    <Label text="Overall Rating (1 - 5 stars):"/>
+
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <ToggleButton fx:id="btnStar1" text="★"/>
+                        <ToggleButton fx:id="btnStar2" text="★★"/>
+                        <ToggleButton fx:id="btnStar3" text="★★★"/>
+                        <ToggleButton fx:id="btnStar4" text="★★★★"/>
+                        <ToggleButton fx:id="btnStar5" text="★★★★★"/>
+                    </HBox>
+
+                    <Label text="Comments (optional):"/>
+                    <TextArea fx:id="txtComments"
+                              prefRowCount="4"
+                              wrapText="true"
+                              promptText="Tell us what you liked or what we can improve."/>
+
+                </VBox>
+            </TitledPane>
+
+            <!-- Actions -->
+            <HBox spacing="20" alignment="CENTER">
+                <Button fx:id="btnSubmit"
+                        text="Submit Feedback"
+                        style="-fx-background-color: #28a745; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                <Button fx:id="btnBack"
+                        text="Back to Welcome"
+                        style="-fx-background-color: #6c757d; -fx-text-fill: white;"/>
+            </HBox>
+
+            <Label fx:id="lblStatus"
+                   text=""
+                   style="-fx-text-fill: #333; -fx-font-size: 14px;"/>
+        </VBox>
+    </center>
+</BorderPane>

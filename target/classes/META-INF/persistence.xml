@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence
+                                 https://jakarta.ee/xml/ns/persistence/persistence_3_1.xsd"
+             version="3.1">
+
+    <persistence-unit name="rezaInnsPU" transaction-type="RESOURCE_LOCAL">
+
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+
+        <!-- Your current entities -->
+        <class>ca.senecollege.application.hrs.Reservation</class>
+
+        <!-- Additional entities will be added later -->
+        <class>ca.senecollege.application.hrs.UserAccount</class>
+
+        <class>ca.senecollege.application.hrs.Guest</class>
+
+        <class>ca.senecollege.application.hrs.billing.Payment</class>
+
+        <class>ca.senecollege.application.hrs.AddOn</class>
+
+        <class>ca.senecollege.application.hrs.LoyaltyAccount</class>
+
+        <class>ca.senecollege.application.hrs.Feedback</class>
+
+        <class>ca.senecollege.application.hrs.WaitlistEntry</class>
+
+
+
+        <properties>
+
+            <!-- SQLite JDBC driver -->
+            <property name="jakarta.persistence.jdbc.driver" value="org.sqlite.JDBC"/>
+
+            <!-- SQLite local DB file -->
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:sqlite:hotel.db"/>
+
+            <!-- Hibernate dialect for SQLite -->
+            <property name="hibernate.dialect" value="org.hibernate.community.dialect.SQLiteDialect"/>
+
+            <!-- Auto-generate/update DB tables -->
+            <property name="hibernate.hbm2ddl.auto" value="update"/>
+
+            <!-- SQL Debugging (turn ON later if needed) -->
+            <property name="hibernate.show_sql" value="true"/>
+            <property name="hibernate.format_sql" value="true"/>
+
+        </properties>
+    </persistence-unit>
+
+</persistence>

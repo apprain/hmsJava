@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/24"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ca.senecollege.application.hrs.AdminLoyaltyController"
+            prefHeight="700" prefWidth="1200">
+
+    <top>
+        <HBox spacing="20" style="-fx-padding:20; -fx-background-color:#e5ffe5;">
+            <Label text="Loyalty Management"
+                   style="-fx-font-size:24; -fx-font-weight:bold;" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button fx:id="btnClose" text="Close"
+                    style="-fx-background-color:#dc3545; -fx-text-fill:white;" />
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="20" style="-fx-padding:20;">
+
+            <!-- Search Bar -->
+            <HBox spacing="10">
+                <Label text="Search by Phone:" />
+                <TextField fx:id="txtSearchPhone" promptText="Enter phone" />
+                <Button fx:id="btnSearch" text="Search"
+                        style="-fx-background-color:#4CAF50; -fx-text-fill:white;" />
+            </HBox>
+
+            <!-- Table -->
+            <TableView fx:id="tableLoyalty" prefHeight="500">
+                <columns>
+                    <TableColumn fx:id="colName" text="Guest Name" prefWidth="250"/>
+                    <TableColumn fx:id="colPhone" text="Phone" prefWidth="200"/>
+                    <TableColumn fx:id="colPoints" text="Points" prefWidth="120"/>
+                    <TableColumn fx:id="colLast" text="Last Activity" prefWidth="200"/>
+                </columns>
+            </TableView>
+
+            <!-- Redeem -->
+            <HBox spacing="10">
+                <Label text="Redeem Points:" />
+                <TextField fx:id="txtRedeemPoints" promptText="Enter points" />
+                <Button fx:id="btnRedeem" text="Redeem"
+                        style="-fx-background-color:#2196F3; -fx-text-fill:white;" />
+            </HBox>
+
+        </VBox>
+    </center>
+
+</BorderPane>

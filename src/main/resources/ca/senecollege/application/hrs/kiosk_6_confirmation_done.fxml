@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.image.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+
+            prefWidth="900" prefHeight="600"
+            style="-fx-background-color: white;">
+
+    <!-- LEFT: Rules button always accessible -->
+    <left>
+        <VBox spacing="15" alignment="TOP_CENTER"
+              style="-fx-background-color: #f0f0f0; -fx-padding: 20;">
+            <Label text="Hotel Kiosk Menu"
+                   style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+            <Button text="Rules  Policies"
+                    fx:id="btnPolicies"
+                    prefWidth="180"
+                    style="-fx-background-color: #0078D7; -fx-text-fill: white; -fx-font-size: 14px;"/>
+        </VBox>
+    </left>
+
+    <!-- CENTER CONTENT -->
+    <center>
+        <VBox alignment="CENTER" spacing="25" style="-fx-padding: 40;">
+
+            <!-- Success icon or image -->
+            <ImageView fx:id="imgSuccess" fitWidth="120" fitHeight="120" preserveRatio="true">
+                <image>
+                    <Image url="@/assets/success.png" />
+                </image>
+            </ImageView>
+
+            <Label text="Reservation Confirmed!"
+                   style="-fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: #28a745;"/>
+
+            <Label text="Your reservation has been successfully saved."
+                   style="-fx-font-size: 16px; -fx-text-fill: #444;"/>
+
+            <!-- Reservation Details Summary -->
+            <TitledPane text="Reservation Summary" expanded="true" prefWidth="700">
+                <VBox spacing="8" style="-fx-padding: 10;">
+                    <Label fx:id="lblGuestName" text="Guest Name: John Doe"/>
+                    <Label fx:id="lblRoomType" text="Room Type: Deluxe King Suite"/>
+                    <Label fx:id="lblNights" text="Nights: 2"/>
+                    <Label fx:id="lblAddons" text="Add-ons: Wi-Fi, Breakfast"/>
+                    <Label fx:id="lblTotal" text="Total Amount: $259.90"
+                           style="-fx-font-weight: bold; -fx-text-fill: green;"/>
+                </VBox>
+            </TitledPane>
+
+            <!-- Billing Info -->
+            <Label text="Please note: Billing will be handled at the front desk upon arrival."
+                   wrapText="true"
+                   style="-fx-font-size: 15px; -fx-text-fill: #333; -fx-max-width: 700;"/>
+
+            <!-- Finish Button -->
+            <Button text="Finish / Return to Home"
+                    fx:id="btnFinish"
+                    prefWidth="220"
+                    style="-fx-background-color: #0078D7; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 15px;"/>
+        </VBox>
+    </center>
+
+    <!-- Bottom Progress -->
+    <bottom>
+        <HBox alignment="CENTER" spacing="10" style="-fx-padding: 10;">
+            <Label text="Step 5 of 5: Reservation Complete"
+                   style="-fx-font-size: 14px; -fx-text-fill: #333;"/>
+            <ProgressBar fx:id="progressBar" prefWidth="300" progress="1.0"/>
+        </HBox>
+    </bottom>
+</BorderPane>

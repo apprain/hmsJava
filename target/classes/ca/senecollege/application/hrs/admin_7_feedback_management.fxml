@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+
+            prefWidth="1200" prefHeight="700"
+            style="-fx-background-color: white;">
+
+    <!-- Header -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="20"
+              style="-fx-padding: 20; -fx-background-color: #f0f0f0;">
+            <Label text="Guest Feedback Management"
+                   style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #2A2A2A;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Back to Dashboard" fx:id="btnBack"
+                    style="-fx-background-color: #0078D7; -fx-text-fill: white;"/>
+        </HBox>
+    </top>
+
+    <!-- Main -->
+    <center>
+        <VBox alignment="TOP_CENTER" spacing="20" style="-fx-padding: 20;">
+
+            <!-- Filter Panel -->
+            <TitledPane text="Feedback Filters" expanded="true" prefWidth="1100">
+                <GridPane hgap="20" vgap="12" style="-fx-padding: 15;">
+                    <columnConstraints>
+                        <ColumnConstraints halignment="RIGHT" prefWidth="140"/>
+                        <ColumnConstraints halignment="LEFT" prefWidth="220"/>
+                        <ColumnConstraints halignment="RIGHT" prefWidth="140"/>
+                        <ColumnConstraints halignment="LEFT" prefWidth="220"/>
+                    </columnConstraints>
+
+                    <Label text="Rating:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <ChoiceBox fx:id="cbRating" GridPane.rowIndex="0" GridPane.columnIndex="1">
+                        <items>
+                            <FXCollections fx:factory="observableArrayList">
+                                <String fx:value="All"/>
+                                <String fx:value="5"/>
+                                <String fx:value="4"/>
+                                <String fx:value="3"/>
+                                <String fx:value="2"/>
+                                <String fx:value="1"/>
+                            </FXCollections>
+                        </items>
+                    </ChoiceBox>
+
+                    <Label text="Date Range:" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                    <HBox spacing="10" alignment="CENTER_LEFT" GridPane.rowIndex="0" GridPane.columnIndex="3">
+                        <DatePicker fx:id="dpFrom" promptText="From"/>
+                        <DatePicker fx:id="dpTo" promptText="To"/>
+                    </HBox>
+
+                    <Label text="Sentiment Tag:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <ChoiceBox fx:id="cbSentiment" GridPane.rowIndex="1" GridPane.columnIndex="1">
+                        <items>
+                            <FXCollections fx:factory="observableArrayList">
+                                <String fx:value="All"/>
+                                <String fx:value="Positive"/>
+                                <String fx:value="Neutral"/>
+                                <String fx:value="Negative"/>
+                            </FXCollections>
+                        </items>
+                    </ChoiceBox>
+
+                    <Label text="Guest Name:" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                    <TextField fx:id="txtGuestName" promptText="Search by guest name"
+                               GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+                    <HBox spacing="10" alignment="CENTER_RIGHT"
+                          GridPane.rowIndex="2" GridPane.columnIndex="3">
+                        <Button text="Apply Filters" fx:id="btnSearch"
+                                style="-fx-background-color: #0078D7; -fx-text-fill: white;"/>
+                        <Button text="Reset" fx:id="btnReset"
+                                style="-fx-background-color: #6c757d; -fx-text-fill: white;"/>
+                    </HBox>
+                </GridPane>
+            </TitledPane>
+
+            <!-- Feedback Table -->
+            <TableView fx:id="tblFeedback" prefWidth="1100" prefHeight="400">
+                <columns>
+                    <TableColumn fx:id="colDate" text="Date" prefWidth="140"/>
+                    <TableColumn fx:id="colGuest" text="Guest" prefWidth="160"/>
+                    <TableColumn fx:id="colReservation" text="Reservation ID" prefWidth="140"/>
+                    <TableColumn fx:id="colRating" text="Rating" prefWidth="80"/>
+                    <TableColumn fx:id="colSentiment" text="Sentiment" prefWidth="100"/>
+                    <TableColumn fx:id="colComments" text="Comments" prefWidth="400"/>
+                </columns>
+            </TableView>
+
+            <!-- Action Buttons -->
+            <HBox alignment="CENTER_RIGHT" spacing="15" style="-fx-padding: 10;">
+                <Label fx:id="lblCount" text="Showing 0 feedback entries"
+                       style="-fx-font-size: 14px; -fx-text-fill: #333;"/>
+                <Button text="Export CSV" fx:id="btnExportCSV"
+                        style="-fx-background-color: #28a745; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                <Button text="Export Excel" fx:id="btnExportExcel"
+                        style="-fx-background-color: #ffc107; -fx-text-fill: black; -fx-font-weight: bold;"/>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

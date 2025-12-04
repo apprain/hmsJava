@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.collections.FXCollections?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.TitledPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.senecollege.application.hrs.PaymentManagementController">
+    <!-- Header -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="20" style="-fx-padding: 20; -fx-background-color: #f0f0f0;">
+            <Label style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #2A2A2A;" text="Payment Management" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button fx:id="btnBack" style="-fx-background-color: #0078D7; -fx-text-fill: white;" text="Back to Reservations" />
+        </HBox>
+    </top>
+
+    <!-- Main Content -->
+    <center>
+        <VBox alignment="TOP_CENTER" spacing="20" style="-fx-padding: 20;">
+
+            <!-- Reservation and Guest Info -->
+            <TitledPane expanded="true" prefWidth="1000" text="Reservation Information">
+
+                <GridPane hgap="40" vgap="12" style="-fx-padding: 20;">
+                    <columnConstraints>
+                        <ColumnConstraints halignment="RIGHT" prefWidth="120" />
+                        <ColumnConstraints halignment="LEFT" prefWidth="200" />
+                        <ColumnConstraints halignment="RIGHT" prefWidth="140" />
+                        <ColumnConstraints halignment="LEFT" prefWidth="200" />
+                    </columnConstraints>
+
+                    <!-- Row 0 -->
+                    <Label text="Reservation ID:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <Label fx:id="lblResId" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                    <Label text="Guest Name:" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                    <Label fx:id="lblGuestName" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+                    <!-- Row 1 -->
+                    <Label text="Total Bill:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <Label fx:id="lblTotalBill" style="-fx-font-weight: bold; -fx-text-fill: green;"
+                           GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                    <Label text="Outstanding Balance:" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                    <Label fx:id="lblBalance" style="-fx-font-weight: bold; -fx-text-fill: red;"
+                           GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+                    <!-- Row 2 -->
+                    <Label text="Loyalty Points:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <Label fx:id="lblLoyaltyPoints" style="-fx-font-weight: bold; -fx-text-fill:#0078D7;"
+                           GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                    <rowConstraints>
+                        <RowConstraints/>
+                        <RowConstraints/>
+                        <RowConstraints/>
+                    </rowConstraints>
+                </GridPane>
+
+            </TitledPane>
+
+
+            <!-- Payment Entry Section -->
+            <TitledPane expanded="true" prefWidth="1000" text="Process Payment">
+                <GridPane hgap="20" style="-fx-padding: 15;" vgap="15">
+                    <columnConstraints>
+                        <ColumnConstraints halignment="RIGHT" prefWidth="150" />
+                        <ColumnConstraints halignment="LEFT" prefWidth="250" />
+                    </columnConstraints>
+
+                    <Label text="Payment Type *" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                    <ChoiceBox fx:id="cbPaymentType" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                        <items>
+                            <FXCollections fx:factory="observableArrayList">
+                                <String fx:value="Cash" />
+                                <String fx:value="Card" />
+                                <String fx:value="Loyalty Points" />
+                            </FXCollections>
+                        </items>
+                    </ChoiceBox>
+
+                    <Label text="Amount *" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                    <TextField fx:id="txtAmount" promptText="Enter amount" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                    <Label text="Transaction Type *" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                    <ChoiceBox fx:id="cbTransactionType" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                        <items>
+                            <FXCollections fx:factory="observableArrayList">
+                                <String fx:value="Deposit at Booking" />
+                                <String fx:value="Partial Payment" />
+                                <String fx:value="Final Payment" />
+                                <String fx:value="Refund" />
+                            </FXCollections>
+                        </items>
+                    </ChoiceBox>
+
+                    <Label text="Remarks" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                    <TextField fx:id="txtRemarks" promptText="Optional note" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+                    <HBox alignment="CENTER" spacing="15" GridPane.columnIndex="1" GridPane.rowIndex="4">
+                        <Button fx:id="btnApply" style="-fx-background-color: #28a745; -fx-text-fill: white; -fx-font-weight: bold;" text="Process Payment" />
+                        <Button fx:id="btnClose" style="-fx-background-color: #6c757d; -fx-text-fill: white;" text="Clear" />
+                    </HBox>
+
+                    <Label fx:id="lblError" textFill="red" visible="false" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+               <rowConstraints>
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+               </rowConstraints>
+                </GridPane>
+            </TitledPane>
+
+            <!-- Payment History -->
+            <TitledPane expanded="true" prefWidth="1000" text="Payment History">
+                <VBox spacing="10" style="-fx-padding: 10;">
+                    <TableView fx:id="tblPayments" prefHeight="200">
+                        <columns>
+                            <TableColumn fx:id="colDate" prefWidth="150" text="Date" />
+                            <TableColumn fx:id="colType" prefWidth="150" text="Payment Type" />
+                            <TableColumn fx:id="colTransaction" prefWidth="200" text="Transaction" />
+                            <TableColumn fx:id="colAmount" prefWidth="120" text="Amount ($)" />
+                            <TableColumn fx:id="colRemarks" prefWidth="250" text="Remarks" />
+                        </columns>
+                    </TableView>
+                </VBox>
+            </TitledPane>
+
+            <!-- Checkout Control -->
+            <HBox alignment="CENTER_RIGHT" spacing="20" style="-fx-padding: 10; -fx-background-color: #fafafa; -fx-border-color: #ccc;">
+                <Label style="-fx-font-size: 14px;" text="Checkout Status:" />
+                <Label fx:id="lblCheckoutStatus" style="-fx-font-size: 14px; -fx-text-fill: red; -fx-font-weight: bold;" text="Not Allowed" />
+                <Button fx:id="btnCheckout" disable="true" style="-fx-background-color: #0078D7; -fx-text-fill: white; -fx-font-weight: bold;" text="Proceed to Checkout" />
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

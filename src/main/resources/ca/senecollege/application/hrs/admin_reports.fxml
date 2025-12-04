@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/24"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ca.senecollege.application.hrs.AdminReportController"
+            prefHeight="700" prefWidth="1200">
+
+    <top>
+        <HBox spacing="20" style="-fx-padding:20; -fx-background-color:#f0f0f0;">
+            <Label text="Hotel Reports Dashboard"
+                   style="-fx-font-size:24; -fx-font-weight:bold;" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button fx:id="btnClose" text="Close"
+                    style="-fx-background-color:#dc3545; -fx-text-fill:white;" />
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="25" style="-fx-padding:20;">
+
+            <!-- Revenue Report -->
+            <TitledPane expanded="false" text="Revenue Report">
+                <VBox spacing="10" style="-fx-padding:15;">
+
+                    <HBox spacing="15">
+                        <Label text="From:" />
+                        <DatePicker fx:id="revFrom" />
+                        <Label text="To:" />
+                        <DatePicker fx:id="revTo" />
+                        <Label text="Payment Method:" />
+                        <ChoiceBox fx:id="revMethod" />
+
+                        <Label text="Notes Filter:" />
+                        <TextField fx:id="revNotes" />
+                    </HBox>
+
+                    <Button fx:id="btnExportRevenue"
+                            text="Export Revenue CSV"
+                            style="-fx-background-color:#0078D7; -fx-text-fill:white; -fx-font-weight:bold;" />
+                </VBox>
+            </TitledPane>
+
+            <!-- Occupancy Report -->
+            <TitledPane expanded="false" text="Occupancy Report">
+                <VBox spacing="10" style="-fx-padding:15;">
+
+                    <HBox spacing="15">
+                        <Label text="From:" />
+                        <DatePicker fx:id="occFrom" />
+                        <Label text="To:" />
+                        <DatePicker fx:id="occTo" />
+                        <Label text="Room Type:" />
+                        <ChoiceBox fx:id="occRoomType" />
+                    </HBox>
+
+                    <Button fx:id="btnExportOccupancy"
+                            text="Export Occupancy CSV"
+                            style="-fx-background-color:#17a2b8; -fx-text-fill:white; -fx-font-weight:bold;" />
+                </VBox>
+            </TitledPane>
+
+            <!-- Feedback Report -->
+            <TitledPane expanded="false" text="Feedback Summary">
+                <VBox spacing="10" style="-fx-padding:15;">
+
+                    <HBox spacing="15">
+                        <Label text="Sentiment:" />
+                        <ChoiceBox fx:id="fbSentiment" />
+
+                        <Label text="Rating (min):" />
+                        <TextField fx:id="fbRating" />
+                    </HBox>
+
+                    <Button fx:id="btnExportFeedback"
+                            text="Export Feedback CSV"
+                            style="-fx-background-color:#28a745; -fx-text-fill:white; -fx-font-weight:bold;" />
+                </VBox>
+            </TitledPane>
+
+        </VBox>
+    </center>
+
+</BorderPane>
